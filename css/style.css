@@ -10,7 +10,6 @@
   --green-dark: #1E4442;
   --blue-grey: #78969A;
   --terracota: #A77E61;
-  --placeholder: #7A5A44;
   --line: #C9CCC7;
   --line-soft: #D7D9D5;
   --serif: 'Cormorant Garamond', serif;
@@ -60,7 +59,6 @@ em { font-style: italic; }
   color: var(--ink-soft);
   text-wrap: pretty;
 }
-.placeholder { color: var(--placeholder); }
 
 /* Botões e links */
 .btn-primary {
@@ -193,8 +191,21 @@ em { font-style: italic; }
   cursor: pointer;
 }
 .menu-toggle__icon { display: flex; flex-direction: column; gap: 6px; width: 22px; }
-.menu-toggle__icon span { height: 1px; background: var(--ink); display: block; }
-.menu-toggle__icon span:last-child { width: 14px; align-self: flex-end; }
+/* border em vez de height/background: a espessura é arredondada igual nas duas linhas, mesmo com zoom/escala fracionada */
+.menu-toggle__icon span { height: 0; border-top: 1px solid var(--ink); display: block; }
+/* a linha de baixo tem sempre 22px (mesmo pivô da de cima); os 8px da esquerda ficam escondidos pelo clip-path.
+   As duas linhas usam clip-path de propósito: sem ele na de cima, o navegador a desenha mais grossa que a de baixo (X torto). */
+.menu-toggle__icon span:first-child { clip-path: inset(0); }
+.menu-toggle__icon span:last-child { clip-path: inset(0 0 0 8px); }
+.menu-toggle__icon span { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), clip-path 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+/* menu aberto: as duas linhas viram um X (7px = 1px da linha + 6px do gap, dividido por 2 = 3.5px até o centro) */
+/* X com linhas de 18px (22px - 2px de cada lado), um pouco menor que o ícone fechado.
+   Centro do X 0,5px abaixo do centro do ícone (4px/-3px em vez de 3.5px/-3.5px): alinha as pontas do X com topo e base das letras de "Fechar". */
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:first-child { clip-path: inset(0 2px); transform: translateY(4px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:last-child { clip-path: inset(0 2px); transform: translateY(-3px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle__icon span { transition: none; }
+}
 
 /* Menu mobile */
 .menu-mobile {
@@ -517,7 +528,6 @@ em { font-style: italic; }
   color: var(--ink-soft);
   text-wrap: pretty;
 }
-.faq__panel p.placeholder { color: var(--placeholder); }
 
 /* Contato */
 .cta {
@@ -619,8 +629,6 @@ em { font-style: italic; }
   font-size: 13px;
   color: var(--ink-muted);
 }
-.site-footer__legal a { color: var(--ink-muted); text-decoration: none; }
-.site-footer__legal a:hover { color: var(--green); }
 
 /* WhatsApp flutuante: só o ícone no mobile, ícone + texto no desktop */
 .fab {
