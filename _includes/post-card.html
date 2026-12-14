@@ -1,0 +1,18 @@
+{%- assign p = include.post -%}
+<li class="post-card">
+  <a href="{{ p.url | relative_url }}" class="post-card__link">
+    {%- if p.cover %}
+    <div class="post-card__media">
+      <img src="{{ p.cover | relative_url }}" alt="{{ p.cover_alt | escape }}" loading="lazy">
+    </div>
+    {%- endif %}
+    <div class="post-card__body">
+      <p class="post-card__date"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include data-pt.html date=p.date %}</time></p>
+      <h3 class="post-card__title">{{ p.title }}</h3>
+      {%- if p.description %}
+      <p class="post-card__desc">{{ p.description }}</p>
+      {%- endif %}
+      <span class="post-card__more">Ler texto <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</li>

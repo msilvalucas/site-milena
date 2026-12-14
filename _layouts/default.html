@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+{% include head.html %}
+</head>
+{%- assign body_class = page.body_class | default: layout.body_class -%}
+<body{% if body_class %} class="{{ body_class }}"{% endif %}>
+
+{% include header.html %}
+
+<main id="top">
+{{ content }}
+</main>
+
+{% include footer.html %}
+
+</body>
+</html>

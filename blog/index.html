@@ -1,0 +1,25 @@
+---
+layout: default
+title: "Blog · Milena Varela Gomes · Psicóloga em Passo Fundo e Online"
+description: "Textos da psicóloga Milena Varela Gomes sobre ansiedade, depressão, terapia e saúde emocional."
+body_class: page-inner
+---
+<section class="blog" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="blog__head">
+      <p class="eyebrow">Blog</p>
+      <h1 id="blog-title" class="blog__title">Textos para <em>pensar</em> com calma</h1>
+      <p class="blog__lead">Reflexões sobre emoções, relações e o processo terapêutico.</p>
+    </div>
+
+    {%- if site.posts.size > 0 %}
+    <ul class="post-list">
+      {%- for post in site.posts %}
+      {% include post-card.html post=post %}
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="blog__empty">Em breve, os primeiros textos estarão aqui.</p>
+    {%- endif %}
+  </div>
+</section>

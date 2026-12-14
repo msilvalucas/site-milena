@@ -1,0 +1,34 @@
+title: "Milena Varela · Psicóloga"
+description: "Psicóloga em Passo Fundo (RS) e online: TCC para ansiedade e depressão. Milena Varela Gomes, CRP 07/25268."
+lang: pt-BR
+
+# Enquanto o DNS do domínio não propaga, o site roda em msilvalucas.github.io/site-milena.
+# Ao ativar o domínio: url "https://psicomilenavarela.com.br" e baseurl "".
+url: "https://msilvalucas.github.io"
+baseurl: "/site-milena"
+
+whatsapp_url: "https://wa.me/5554999801531?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o"
+instagram_url: "https://instagram.com/psicomilenavarela"
+
+permalink: /blog/:title/
+timezone: America/Sao_Paulo
+markdown: kramdown
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: blog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

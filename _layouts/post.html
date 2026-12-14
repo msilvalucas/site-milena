@@ -1,0 +1,53 @@
+---
+layout: default
+body_class: page-inner
+---
+{%- comment -%}
+  O Pages CMS grava as imagens do texto como /assets/blog/...; aqui o baseurl é
+  acrescentado para funcionar tanto em github.io/site-milena quanto no domínio próprio.
+{%- endcomment -%}
+{%- capture assets_prefix %}src="{{ '/assets/blog/' | relative_url }}{% endcapture -%}
+{%- assign palavras = content | strip_html | number_of_words -%}
+{%- assign minutos = palavras | divided_by: 200 | at_least: 1 -%}
+<article class="post">
+  <header class="container post__head">
+    <a href="{{ '/blog/' | relative_url }}" class="post__back"><span aria-hidden="true">←</span> Todos os textos</a>
+    <h1 class="post__title">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="post__lead">{{ page.description }}</p>
+    {%- endif %}
+    <p class="post__meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include data-pt.html date=page.date %}</time>
+      <span aria-hidden="true">·</span> {{ minutos }} min de leitura
+    </p>
+  </header>
+
+  {%- if page.cover %}
+  <figure class="container post__cover">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | escape }}" fetchpriority="high">
+  </figure>
+  {%- endif %}
+
+  <div class="container">
+    <div class="prose">
+      {{ content | replace: 'src="/assets/blog/', assets_prefix }}
+    </div>
+
+    <aside class="post__author" aria-label="Sobre a autora">
+      <span class="post__author-photo"><img src="{{ '/assets/sobre-milena.jpg' | relative_url }}" alt="" loading="lazy"></span>
+      <div>
+        <p class="post__author-name">Milena Varela Gomes</p>
+        <p class="post__author-role">Psicóloga · CRP 07/25268</p>
+        <p class="post__author-text">Psicoterapia em TCC para ansiedade e depressão, presencial em Passo Fundo (RS) e online.</p>
+      </div>
+    </aside>
+  </div>
+</article>
+
+<section class="cta" aria-labelledby="cta-title">
+  <span class="cta__line" aria-hidden="true"></span>
+  <h2 id="cta-title" class="cta__title">Se esse texto fez sentido para você, podemos conversar.</h2>
+  <p class="cta__lead">A psicoterapia pode ser um espaço para olhar com mais cuidado para o que você está vivendo.</p>
+  <a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener" class="btn-light">Conversar com a Milena <span aria-hidden="true">→</span></a>
+  <p class="cta__note">Psicoterapia em Passo Fundo &amp; online</p>
+</section>

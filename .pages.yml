@@ -1,0 +1,57 @@
+# Painel de edição do blog: https://app.pagescms.org
+media:
+  - name: blog
+    label: Imagens do blog
+    input: assets/blog
+    output: /assets/blog
+    rename: safe
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: posts
+    label: Textos do blog
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: false
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Resumo (aparece na lista de textos e no Google, 1 ou 2 frases)
+        type: text
+        required: true
+      - name: date
+        label: Data de publicação
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: cover
+        label: Imagem de capa
+        type: image
+        options:
+          media: blog
+      - name: cover_alt
+        label: Descrição da imagem de capa (para leitores de tela)
+        type: string
+      - name: published
+        label: Publicado (desmarque para salvar como rascunho)
+        type: boolean
+        default: true
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          format: markdown
+          media: blog

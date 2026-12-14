@@ -1,0 +1,41 @@
+{%- assign home = "/" | relative_url -%}
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="{{ home }}#top" class="brand">
+      <span class="brand__name">Milena Varela</span>
+      <span class="brand__role">Psicóloga</span>
+    </a>
+    <nav class="nav-desktop" aria-label="Principal">
+      <div class="nav-desktop__links">
+        <a href="{{ home }}#sobre">Sobre</a>
+        <a href="{{ home }}#psicoterapia">Psicoterapia</a>
+        {%- if site.posts.size > 0 %}
+        <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+        {%- endif %}
+        <a href="{{ home }}#duvidas">Dúvidas</a>
+        <a href="{{ home }}#contato">Contato</a>
+      </div>
+      <a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener" class="btn-outline">Conversar</a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-mobile">
+      <span id="menu-toggle-label">Menu</span>
+      <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <nav class="menu-mobile__nav" aria-label="Menu">
+    <a href="{{ home }}#sobre">Sobre</a>
+    <a href="{{ home }}#psicoterapia">Psicoterapia</a>
+    {%- if site.posts.size > 0 %}
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    {%- endif %}
+    <a href="{{ home }}#duvidas">Dúvidas</a>
+    <a href="{{ home }}#contato">Contato</a>
+  </nav>
+  <div class="menu-mobile__footer">
+    <a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener" class="menu-mobile__cta">Conversar pelo WhatsApp</a>
+    <p>Milena Varela Gomes · CRP 07/25268</p>
+  </div>
+</div>
