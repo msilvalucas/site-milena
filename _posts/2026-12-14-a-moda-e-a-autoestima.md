@@ -6,4 +6,6 @@ cover: /assets/blog/img-20261105-102031-jpg.jpeg
 cover_alt: Vestido vermelho
 published: true
 ---
-A moda e a autoestima
+A moda e a autoestima 
+
+![](/assets/blog/img-20261105-102031-jpg.jpeg)
